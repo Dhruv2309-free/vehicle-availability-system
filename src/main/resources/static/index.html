@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vehicle Availability System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Vehicle Availability System</h1>
+    <p class="sub">Interactive dealership UI — view, update status, and analytics</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <button id="refreshBtn">Refresh List</button>
+      <select id="filterStatus">
+        <option value="">All Status</option>
+        <option>Available</option>
+        <option>Reserved</option>
+        <option>Maintenance</option>
+        <option>Sold</option>
+      </select>
+      <button id="showAnalytics">Show Status Counts</button>
+    </section>
+
+    <section id="tableSection">
+      <table id="vehiclesTable">
+        <thead>
+          <tr><th>VIN</th><th>Make</th><th>Model</th><th>Year</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="statusEditor" class="panel hidden">
+      <h2>Edit Status</h2>
+      <form id="statusForm">
+        <input type="hidden" id="vehicleId">
+        <label>Status <input id="statusInput" required></label>
+        <label>Available <select id="availableInput"><option value="true">True</option><option value="false">False</option></select></label>
+        <label>Location <input id="locationInput"></label>
+        <label>Notes <textarea id="notesInput"></textarea></label>
+        <div class="form-actions">
+          <button type="submit">Save</button>
+          <button type="button" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="analytics" class="panel hidden">
+      <h2>Status Counts</h2>
+      <ul id="analyticsList"></ul>
+      <button id="closeAnalytics">Close</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
